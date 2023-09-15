@@ -38,6 +38,7 @@ from ..utils.traversal import (
     traverse_obj,
     trim_str,
 )
+from ..danmaku2ass_facade import convert_niconico_to_ass
 
 
 class NiconicoBaseIE(InfoExtractor):
@@ -494,6 +495,14 @@ class NiconicoIE(NiconicoBaseIE):
             'comments': [{
                 'ext': 'json',
                 'data': json.dumps(comments),
+            }],
+             'mul': [{  # Multiple languages(ISO 639-2)
+                'name': 'comments',
+                'ext': 'ass',
+                'data': convert_niconico_to_ass(comments,
+                                                854,
+                                                480,
+                                                self._downloader),
             }],
         }
 
